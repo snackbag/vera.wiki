@@ -82,6 +82,7 @@ public void update() {
             getHeight() / 2 - (pointCounterLabel.getHeight() / 2) - 20
     );
 }
+```
 
 That's great! Except for the fact that it doesn't do anything. We forgot to give the button the actual ability to add a point. Let's first add a private integer to keep track of our points.
 
