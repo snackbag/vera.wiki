@@ -49,4 +49,4 @@ public class TutorialModClient implements ClientModInitializer {
 ```
 
 Great! Now you can show your UI. The only problem is: it's entirely empty.\
-If you want to add a little hello world text to your UI, [click here](Hello-World)
+If you want to add a little hello world text to your UI, [click here](Hello-World!)
