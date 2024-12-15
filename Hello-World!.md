@@ -2,6 +2,8 @@ You've got your UI running, but it's entirely empty. You will need to add someth
 
 First of all, you can change the background color of the app. This may come in handy later on. Do this, by running `this.setBackgroundColor` in your app. The method takes one argument for a VColor [(view docs)](VColor-Documentation). Here's an example:
 ```java
+// TutorialApp.class
+
 @Override
 public void init() {
     // Sets the background color to pale white. The default is transparent.
@@ -11,6 +13,8 @@ public void init() {
 
 The app also doesn't automatically scale with the window's varying sizes. You will need to automatically adjust this in the `update` method.
 ```java
+// TutorialApp.class
+
 @Override
 public void update() {
     // The 'screen' is the game window.
@@ -22,6 +26,8 @@ public void update() {
 Ignoring all that, you can add your text by using a label. [VLabel](VLabel-Widget), to be exact. VLabel is a widget. The term "widget" in this case, means an element on the screen. Imagine a button -- that could be a widget, as it is an element on the screen. You can interact with it, see it and modify it. Most widgets will require you to provide the app that they are added to as an argument in their respective constructor. You will still need to manually add the widget using `addWidget` to the UI. To create a label displaying "hello world", do this:
 
 ```java
+// TutorialApp.class
+
 @Override
 public void init() {
     VLabel label = new VLabel("Hello world!", this);
