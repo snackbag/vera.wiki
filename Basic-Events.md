@@ -3,6 +3,8 @@ You've got your "Hello world!" program to work but want to make something more c
 This time, we want a black background of the app with an opacity of `0.4`, just for aesthetic reasons and readability (if we're in a bright/colorful zone it would be too distracting from the actual ui. this way we highlight everything). We can do this in the init method! We do this by using the black color preset, and modify the opacity to match what we want.
 
 ```java
+// TutorialApp.class
+
 @Override
 public void init() {
     // Set the background color of the UI to something dark,
@@ -14,6 +16,8 @@ public void init() {
 Now the button that, when clicked, add +1 to the counter. We want it in the center, though! Purely because we can. Therefore it also needs to be moved to the center when the UI scales again. That has to be done in the `update` method, since it is called whenever the UI needs to update (for example when it resizes). First, set the width and height to the screen's new width and height, so the black background fits and all other elements will know where the center is.
 
 ```java
+// TutorialMod.class
+
 @Override
 public void update() {
     // We set the height of the application to the window's height,
@@ -39,6 +43,8 @@ public class TutorialApp extends VeraApp {
 and in the `init` method create the labels. Our button label should have black text (that's the default color) and a white background color. That looks awful, so we add a padding of 5 and **<ins>adjust the size</ins>**. If we wouldn't, the white background wouldn't fit the assigned text and instead be a static 16px high and 100px wide.
 
 ```java
+// TutorialApp.class -> init()
+
 // Button to click
 label = new VLabel("Click me!", this);
 label.setBackgroundColor(VColor.white()); // Set background color to white
@@ -52,6 +58,8 @@ addWidget(label);
 
 The point counting label should be white, because the background is darkened.
 ```java
+// TutorialApp.class -> init()
+
 // Label to count the points
 pointCounterLabel = new VLabel("Current points: 0", this);
 pointCounterLabel.adjustSize();
@@ -65,6 +73,8 @@ addWidget(pointCounterLabel);
 Now we have a button and a label both at x=0 y=0. That's pretty counterproductive! Didn't we want to center them? That's correct, but centering also implies centering when the screen changes sizes. That's why we made the widgets accessible throughout the class and didn't give them any positions when initializing them. In the `update` method we can add code that centers them.
 
 ```java
+// TutorialApp.class
+
 @Override
 public void update() {
     // ...
@@ -95,6 +105,8 @@ public class TutorialApp extends VeraApp {
 Now add the functionality to increment `points` by 1 every time the label is clicked.
 
 ```java
+// TutorialApp.class -> init()
+
 // When the label is clicked, add a point
 label.onLeftClick(() -> {
     points += 1;
